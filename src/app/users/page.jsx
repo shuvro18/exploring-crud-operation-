@@ -1,5 +1,6 @@
+import FormModal from "../components/FormModal";
 import UsersTable from "../components/usersTable";
-import { deleteUser } from "../lib/actions";
+import { createUser, deleteUser } from "../lib/actions";
 import { getUsers } from "../lib/data";
 
 
@@ -9,8 +10,11 @@ const UserPage = async() => {
     
 
     return (
-        <div>
-            <p> This is user page:{user.length} </p>
+        <div className="w-6xl mx-auto">
+            <div className="flex justify-between">
+                <p> This is user page:{user.length} </p>
+                <FormModal createUserAction={createUser}></FormModal>
+            </div>
             <UsersTable users={user} deleteUser={deleteUser}></UsersTable>
         </div>
     );
